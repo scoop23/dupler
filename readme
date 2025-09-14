@@ -1,0 +1,29 @@
+csv1 load → builds the initial set of businesses + phones. csv1 is the base
+
+csv2 load → each row goes through add_unique, which:
+
+Skips duplicates, existing phones, and conflicts.
+
+Accepts only brand-new (name, phone) pairs.
+
+Adds those rows both to merged_rows (final combined output) and to accepted_rows (new stuff from csv2 only).
+
+new_data = read_new(csv2_path) → does another pass (will fix).
+
+Save merged file → always written to result.xlsx.
+
+Save accepted_only.xlsx → written only if new rows exist. If none, you just get the “No new accepted rows” message, no crash.
+
+Auto-open → only triggers when accepted rows exist, so no more missing file error.
+
+
+
+My process:
+
+Scrape Data -> Save as google.csv and overwrite it -> Run program (mergewithphonereset.py) -> Program clean the csv 
+    -> Gets the accepted rows (no duplicates) which is in accepted_only.xlsx -> Merge the data with result.csv
+        -> spurs out result.csv and result.xlsx current result.csv and the past result.csv assumingly are merged with no duplicates.
+            -> Copy the newly accepted data into the SMS daily and the Frantz Life insurance agents for consistency
+
+
+            note : keep the numbers of SMS DAILY and result.csv accurately the same for consistency

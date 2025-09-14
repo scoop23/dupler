@@ -1,0 +1,52 @@
+longTableIntoWide.py
+can read smsdaily.csv data which is structured in my opinion
+
+smsdaily.csv is the long structured form table 
+and longTableIntoWide.py essentially just convert long table into wide table format
+like this:
+||
+Business name,Phone number,Date Scraped ,Location Scraped
+Financière SISIP Financial,1 613-901-5098,8/27/25,"Barrhaven, ON"
+Life Insurance Barrhaven,1 613-288-2152,8/27/25,"Barrhaven, ON"
+
+LONG TO WIDE (Structured)
+
+Into this:
+||
+LOCATION Business name , LOCATION Phone number  LOCATION 2 Business name and so-on
+Meldrum Horne,1 613-233-9105
+Taylor Financial Group,	1 613-244-9073
+Jim Beaulne: Primerica Financial Services,1 613-820-7375
+
+------------------------------------------------------------------------------------
+
+remove_duplicate2.py
+Can turn wide into long however too volatile in her current state because of messy csv that she will eat.
+This script can read csv.csv which is a unstructured and turn it into a 
+2 - column form or a wide table just like longTableIntoWide.py
+
+LONG TO WIDE (UNSTRUCTURED)
+
+This script takes your messy CSV → rebuilds it into a neat wide-format Excel file, where each location has its own two columns (Business + Phone), with duplicates removed and empty spaces filled.
+
+converts smsdaily.csv into long form with
+
+------------------------------------------------------------------------------------
+
+remove_duplicates.py
+This script takes a messy CSV where businesses + phones are grouped by location across multiple columns → turns it into a clean Excel file with 3 columns (Location, Business, Phone), and removes duplicate business/phone pairs.
+just like remove_duplicates2.py 
+
+this can read 'csv.csv'
+
+WIDE TO LONG
+
+however i dont recomment using this as csv.csv is very unstructured and im just experimenting.
+BUT IT WORKS.
+
+------------------------------------------------------------------------
+
+
+I essentially just use this 3 programs to check if there are dupes
+
+so hopefully in the future data that i will be just checking if data doesnt have dupes in this 3 programs.
